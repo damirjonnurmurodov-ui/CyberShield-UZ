@@ -28,6 +28,8 @@ COPY trap_server/ trap_server/
 COPY scripts/ scripts/
 COPY .env.example .
 
+RUN chmod +x scripts/start_railway.sh
+
 ENV PYTHONUNBUFFERED=1
 
-CMD ["python", "-u", "bot.py"]
+CMD ["bash", "scripts/start_railway.sh"]

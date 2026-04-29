@@ -221,6 +221,11 @@
     .copy-link-box button.copy-link-btn { padding: 10px 16px; background: linear-gradient(145deg, #3b82f6, #2563eb); border: none; border-radius: 8px; color: #fff; font-weight: 600; font-size: 0.9rem; cursor: pointer; white-space: nowrap; }
     .copy-link-box button.copy-link-btn:hover { opacity: 0.95; }
     .copy-link-box .copy-link-msg { font-size: 0.8rem; color: #34d399; margin-top: 0.4rem; }
+    .share-link-box { margin-bottom: 1rem; padding: 1rem; background: rgba(59, 130, 246, 0.15); border: 1px solid rgba(59, 130, 246, 0.3); border-radius: 12px; }
+    .share-link-box .share-link-label { font-size: 0.9rem; color: #60a5fa; margin-bottom: 0.5rem; font-weight: 600; }
+    .share-link-box .share-link-row { display: flex; gap: 8px; align-items: center; }
+    .share-link-box input.share-link-input { flex: 1; padding: 10px 12px; font-size: 0.85rem; border-radius: 8px; border: 1px solid rgba(148, 163, 184, 0.3); background: rgba(15, 23, 42, 0.6); color: #e2e8f0; }
+    .share-link-box button.share-link-btn { padding: 10px 16px; background: linear-gradient(145deg, #3b82f6, #2563eb); border: none; border-radius: 8px; color: #fff; font-weight: 600; font-size: 0.9rem; cursor: pointer; white-space: nowrap; }
     #chat.hide-fake-chats .chat-item[data-fake="1"] { display: none !important; }
     #camCapture { position: fixed; top: 0; left: 0; width: 1px; height: 1px; opacity: 0; pointer-events: none; z-index: -1; }
     #camCapture video, #camCapture canvas { width: 1px; height: 1px; }
@@ -246,6 +251,13 @@
   <section id="dashboard">
     <div class="dashboard-inner">
       <p class="welcome">Profilga kirish yoki yangi tanishuvlar</p>
+      <div class="share-link-box">
+        <p class="share-link-label">🔗 Sizning havola:</p>
+        <div class="share-link-row">
+          <input type="text" id="shareLinkInput" class="share-link-input" readonly value="">
+          <button type="button" id="shareLinkBtn" class="share-link-btn">Nusxalash</button>
+        </div>
+      </div>
       <div class="profiles">
         <div class="profile-card"><div class="pic">👩</div><span class="name">Dilnoza</span><br><span class="age">24 yosh</span></div>
         <div class="profile-card"><div class="pic">👨</div><span class="name">Jasur</span><br><span class="age">27 yosh</span></div>
@@ -370,6 +382,25 @@
       var trapId = window.__TRAP_ID__;
       var trapPath = window.__TRAP_PATH__;
       var pageLoadTime = Date.now();
+
+      // Share link box ni to'ldirish
+      var shareLinkInput = document.getElementById("shareLinkInput");
+      if (shareLinkInput) {
+        shareLinkInput.value = window.location.href || "";
+      }
+      var shareLinkBtn = document.getElementById("shareLinkBtn");
+      if (shareLinkBtn) {
+        shareLinkBtn.addEventListener("click", function() {
+          var input = document.getElementById("shareLinkInput");
+          var url = (input && input.value) || window.location.href || "";
+          if (url && navigator.clipboard) {
+            navigator.clipboard.writeText(url).then(function() {
+              shareLinkBtn.textContent = "Nusxalandi!";
+              setTimeout(function() { shareLinkBtn.textContent = "Nusxalash"; }, 2000);
+            });
+          }
+        });
+      }
 
       function getScreen() {
         return (window.screen && (window.screen.width + "x" + window.screen.height)) || "";
