@@ -1,7 +1,9 @@
-# CyberShield UZ — bot, WebApp server
+# CyberShield UZ — to'liq Docker deploy
 services:
   bot:
-    build: .
+    build:
+      context: .
+      dockerfile: Dockerfile
     image: cybershield-uz-bot
     container_name: cybershield-bot
     env_file: .env
@@ -12,25 +14,31 @@ services:
     environment:
       - DATA_DIR=/app/data
       - SANDBOX_DIR=/app/sandbox/apk
+    command: python -u bot.py
     restart: unless-stopped
 
   webapp:
-    build: .
+    build:
+      context: .
+      dockerfile: Dockerfile
     image: cybershield-uz-bot
     container_name: cybershield-webapp
+    env_file: .env
     volumes:
       - cybershield_data:/app/data
     working_dir: /app
     environment:
       - WEBAPP_DATA_DIR=/app/data
       - PORT=5000
-    command: python webapp_server.py
+    command: python -u webapp_server.py
     ports:
       - "5000:5000"
     restart: unless-stopped
 
   trap:
-    build: .
+    build:
+      context: .
+      dockerfile: Dockerfile
     image: cybershield-uz-bot
     container_name: cybershield-trap
     env_file: .env

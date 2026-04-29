@@ -49,8 +49,8 @@ def _format_uptime_since_start() -> str:
 
 
 # --- SOZLAMALAR (env dan) ---
-API_TOKEN = os.getenv("API_TOKEN", "")
-ADMIN_ID = int(os.getenv("ADMIN_ID", "0"))
+API_TOKEN = os.getenv("BOT_TOKEN") or os.getenv("API_TOKEN", "")
+ADMIN_ID = int(os.getenv("ADMIN_IDS") or os.getenv("ADMIN_ID", "0"))
 DATA_DIR = Path(os.getenv("DATA_DIR", "."))
 SANDBOX_DIR = os.getenv("SANDBOX_DIR")  # APK tahlil sandbox (ixtiyoriy)
 UPLOAD_DIR = (Path(SANDBOX_DIR) / "uploads") if SANDBOX_DIR else (DATA_DIR / "uploads")
@@ -683,9 +683,14 @@ async def cmd_create_trap(message: Message):
     )
     await message.answer(text1, parse_mode="HTML", disable_web_page_preview=True)
     await message.answer(
-        f"<a href=\"{short_url}\">Tanishuvga kirish</a>",
+        f"🔗 <b>Havola:</b>\n{long_url}",
         parse_mode="HTML",
-        disable_web_page_preview=True,
+    )
+    await message.answer(
+        "Bosish uchun:",
+        reply_markup=InlineKeyboardMarkup(
+            inline_keyboard=[[InlineKeyboardButton(text="Tanishuvga kirish", url=long_url)]]
+        ),
     )
 
 
