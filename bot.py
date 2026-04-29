@@ -55,7 +55,18 @@ DATA_DIR = Path(os.getenv("DATA_DIR", "."))
 SANDBOX_DIR = os.getenv("SANDBOX_DIR")  # APK tahlil sandbox (ixtiyoriy)
 UPLOAD_DIR = (Path(SANDBOX_DIR) / "uploads") if SANDBOX_DIR else (DATA_DIR / "uploads")
 WEBAPP_BASE_URL = os.getenv("WEBAPP_BASE_URL", "").rstrip("/")  # WebApp hisobotlar uchun (HTTPS)
-TRAP_BASE_URL = os.getenv("TRAP_BASE_URL", "").rstrip("/")  # Tuzoq backend asosiy URL (Phase 3)
+TRAP_BASE_URL = os.getenv("TRAP_BASE_URL", "").rstrip("/")
+
+# Railway avtomatik aniqlash (Railway o'zi RAILWAY_SERVICE_NAME va RAILWAY_PUBLIC_DOMAIN ni o'rnatadi)
+if not TRAP_BASE_URL and os.getenv("RAILWAY_SERVICE_NAME"):
+    service_name = os.getenv("RAILWAY_SERVICE_NAME", "")
+    public_domain = os.getenv("RAILWAY_PUBLIC_DOMAIN", "")
+    if public_domain:
+        TRAP_BASE_URL = f"https://{public_domain}"
+    elif service_name:
+        # Fallback: Railway ichki domain (faqat private networking)
+        TRAP_BASE_URL = f"http://{service_name}.railway.internal:8080"
+
 TRAP_PATH = (os.getenv("TRAP_PATH", "t") or "t").strip().strip("/") or "t"  # /meet/, /profile/ — haqiqiy linkga o'xshash
 if not re.match(r"^[a-zA-Z0-9_-]+$", TRAP_PATH):
     TRAP_PATH = "t"
